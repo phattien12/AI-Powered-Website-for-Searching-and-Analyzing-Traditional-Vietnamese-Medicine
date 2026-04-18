@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hệ Thống Phân Tích Dược Liệu</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="top-bar">
+      <div class="logo-area">
+        <h1><i class="fas fa-mortar-pestle"></i> Pharma<span class="highlight">Data</span></h1>
+        <p>Hệ thống tra cứu & phân tích Đông Y</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num" id="stat-vi-thuoc">0</span>
+          <span class="stat-label">Vị Thuốc</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="stat-bai-thuoc">0</span>
+          <span class="stat-label">Bài Thuốc</span>
+        </div>
+        <div class="stat-box complex">
+          <span class="stat-label">Phức tạp nhất:</span>
+          <span class="stat-val-text" id="stat-complex">...</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="vi_thuoc">Vị Thuốc</button>
+            <button class="tab-btn" data-tab="bai_thuoc">Bài Thuốc</button>
+          </div>
+
+          <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input id="searchInput" type="text" placeholder="Tìm kiếm...">
+          </div>
+        </div>
+
+        <ul id="itemList" class="scrollable-list">
+          <li class="loading">Đang tải dữ liệu...</li>
+        </ul>
+      </aside>
+
+      <section class="content-area" id="detailView">
+        <div class="welcome-screen">
+          <i class="fas fa-book-medical"></i>
+          <h2>Chào mừng đến với hệ thống tra cứu</h2>
+          <p>Vui lòng chọn một Vị Thuốc hoặc Bài Thuốc từ danh sách bên trái để xem chi tiết.</p>
+
+          <div class="chart-container">
+            <h3>Phân bố vai trò trong các bài thuốc</h3>
+            <div id="role-chart" class="simple-bar-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="recommend-section">
+        <h2 class="section-title">🔍 Gợi ý vị thuốc theo luật kết hợp</h2>
+
+        <div class="recommend-box">
+            <input id="recommendInput" type="text" placeholder="Nhập tên vị thuốc... (ví dụ: Gừng)" />
+            <button id="recommendBtn">Gợi ý</button>
+        </div>
+
+        <div id="recommendResult"></div>
+    </section>
+
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
